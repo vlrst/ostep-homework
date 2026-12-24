@@ -1,0 +1,11 @@
+-l specifies processes to run
+5:100 means 5 instructions with 100% chance of using CPU instead of I/O
+
+
+1. 100% - both processes spend all the time using CPU. Neither of them use I/O or waits for an operation to finish
+2. 11 - Process 0 uses CPU (4) + Process 1 Starts I/O (1) + Process 1 Waits (5) + Process 1 finishes (1) = 11 
+3. 7 - process 0 starts I/0 (1), process 0 becomes blocked and runs on CPU (4) + process 1 finishes (1) + process 0 finishes (1) = 7
+4. Both the CPU and IO are being used at the same time. Process 0 needs to completely finish I/O before going to process 1 and process 1 cannot use CPU while process 0 is waiting for I/0  
+5. Process 0 performs IO and waits and then CPU switches to Process 1 in the meanwhile and Process 1 uses CPU to complete its 4 instructions while Process 0 waits for IO and when IO finishes, Process 1 returns back to the READY state and runs when the PC becomes available 
+6. Processes 1, 2, and 3 run first (5 each). Then, process 0 runs IO 3 times. Yes the resources are being effectively utilized because CPU executes PID 1,2,3 while 0 waits for IO to finish. This could be a good idea because the process can continue work right away which reduces time and makes the system more efficient 
+7. Process 0 runs IO right before everything else and runs in between processes 1, 2, and 3 and right after 3 (the end).
