@@ -1,0 +1,36 @@
+1. forked processes are added to the tree and exited processes are removed from the tree 
+2. A higher fork percentage creates a deeper tree structure
+3. (understand how forking and exiting affect the tree) 
+4. Even though the parent has exited, its children still remain in the tree. Using the -R flag keeps the same structure of the tree but removes the parent and the children go to the grandparent. CHILDREN BECOME 'ORPHANS'
+5. 
+
+Action: a forks b
+Action: b forks c
+Action: b forks d
+Action: c EXITS
+Action: b EXITS
+
+
+
+Final tree is "a forks d" 
+ 						 Final Process Tree:
+                               a
+                               └── d
+
+6. You cannot tell when the a forked process has been orphaned. You can tell when a process has exited due to the alphabetical order of the forked processes 
+
+
+For example, you can see that 'b' has exited because c, d, e cannot exist without having a b before.
+However, you do not know whether either c, d, e have been orphaned because you also don't know when b was removed. If b was removed first, only c could have been a child but if b was removed last, c and/or d and/or e could have been removed. Or none of them could have been removed, so you really don't know.
+
+Action?
+Action?
+Action?
+Action?
+Action?
+
+                        Final Process Tree:
+                               a
+                               ├── c
+                               ├── d
+                               └── e
